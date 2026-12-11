@@ -1,0 +1,133 @@
+#include <stdio.h>
+#include <stdlib.h>
+typedef struct node {
+int data;
+struct node *next;
+struct node *prev;
+} Node;
+Node *CreateNode(int value)
+{
+Node *newNode;
+newNode = (Node *)malloc(sizeof(Node));
+newNode->data = value;
+newNode->next = NULL;
+newNode->prev = NULL;
+return newNode;
+}
+void Instoleft(int val, int targetVal, Node **head)
+{
+Node *temp = *head;
+while (temp != NULL && temp->data != targetVal)
+{
+temp = temp->next;
+}
+if (temp == NULL)
+{
+printf("Node with value %d not found\n", targetVal);
+return;
+}
+Node *newNode = CreateNode(val);
+newNode->next = temp;
+newNode->prev = temp->prev;
+if (temp->prev != NULL)
+{
+temp->prev->next = newNode;
+}
+else
+{
+*head = newNode;
+}
+temp->prev = newNode;
+printf("Inserted %d to the left of %d\n", val, targetVal);
+}
+void Deleteval(int targetVal, Node **head, Node **tail)
+{
+Node *temp = *head;
+
+Data Structures Lab Manual — Source Codes & Outputs
+
+Data Structures in C | Lab Programs 1 – 10
+
+while (temp != NULL && temp->data != targetVal)
+{
+temp = temp->next;
+}
+if (temp == NULL)
+{
+printf("Node with value %d not found\n", targetVal);
+return;
+}
+if (temp == *head)
+{
+*head = temp->next;
+}
+if (temp == *tail)
+{
+*tail = temp->prev;
+}
+if (temp->prev != NULL)
+{
+temp->prev->next = temp->next;
+}
+if (temp->next != NULL)
+{
+temp->next->prev = temp->prev;
+}
+free(temp);
+printf("Deleted node with value %d\n", targetVal);
+}
+void Dislay(Node **head)
+{
+Node *temp;
+printf("Linked list: NULL <--> ");
+temp = *head;
+while (temp != NULL)
+{
+printf("%d <--> ", temp->data);
+temp = temp->next;
+}
+printf("NULL\n");
+}
+int main(void)
+{
+Node *head = NULL, *tail = NULL, *newNode;
+int n, i, value, targetVal;
+// a. Create a doubly linked list
+printf("Enter the number of nodes: ");
+scanf("%d", &n);
+for (i = 1; i <= n; i++)
+{
+printf("Enter value %d: ", i);
+scanf("%d", &value);
+newNode = CreateNode(value);
+
+Data Structures Lab Manual — Source Codes & Outputs
+
+Data Structures in C | Lab Programs 1 – 10
+
+if (head == NULL)
+{
+head = newNode;
+tail = newNode;
+}
+else
+{
+tail->next = newNode;
+newNode->prev = tail;
+tail = newNode;
+}
+}
+// d. Display the contents of the list
+Dislay(&head);
+// b. Insert a new node to the left of the node
+printf("Enter value to be added and target node value: ");
+scanf("%d %d", &value, &targetVal);
+Instoleft(value, targetVal, &head);
+Dislay(&head);
+// c. Delete the node based on a specific value
+printf("Enter value to be deleted: ");
+scanf("%d", &targetVal);
+Deleteval(targetVal, &head, &tail);
+Dislay(&head);
+return 0;
+}
