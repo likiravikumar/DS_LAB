@@ -1,0 +1,76 @@
+#include <stdio.h>
+#include <stdlib.h>
+int qu[3];
+int rear = -1;
+int front = -1;
+void enqueue(int j) {
+if (rear == 2) {
+printf("Queue Overflow\n");
+} else {
+if (front == -1) {
+front = 0;
+}
+rear++;
+qu[rear] = j;
+printf("Inserted %d\n", j);
+}
+}
+int dequeue() {
+if (front == -1 || front > rear) {
+printf("Queue Underflow (EMPTY)\n");
+return -1;
+} else {
+int val = qu[front];
+front++;
+printf("Deleted %d\n", val);
+if (front > rear) {
+front = -1;
+rear = -1;
+}
+return val;
+}
+}
+void view() {
+if (front == -1 || front > rear) {
+printf("Queue is EMPTY\n");
+} else {
+printf("Queue elements:\n");
+for (int i = front; i <= rear; i++) {
+printf("%d\t", qu[i]);
+}
+printf("\n");
+}
+}
+int main() {
+int choice;
+int ele;
+printf("\n1.PUSH (Enqueue)\n2.POP (Dequeue)\n3.Display\n4.EXIT\n");
+
+Data Structures Lab Manual — Source Codes & Outputs
+
+Data Structures in C | Lab Programs 1 – 10
+
+while (1) {
+printf("Choose an option: ");
+scanf("%d", &choice);
+switch (choice) {
+case 1:
+printf("Enter element to be added: ");
+scanf("%d", &ele);
+enqueue(ele);
+break;
+case 2:
+dequeue();
+break;
+case 3:
+view();
+break;
+case 4:
+printf("Exiting...\n");
+exit(0);
+default:
+printf("Invalid choice! Please try again.\n");
+}
+}
+return 0;
+}
