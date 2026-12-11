@@ -1,0 +1,129 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node {
+int data;
+struct node *next;
+}Node;
+Node *CreateNode(int value)
+{
+Node *newNode;
+newNode = (Node *)malloc(sizeof(Node));
+newNode->data = value;
+newNode->next = NULL;
+return newNode;
+}
+void Insatbeg(int val,Node **head,Node **tail)
+{
+Node *newNode=CreateNode(val);
+if(*head==NULL)
+{
+*head=newNode;
+*tail=newNode;
+}
+else
+{
+newNode->next=*head;
+*head=newNode;
+}
+printf("Inserted at start");
+}
+void Insatend(int val,Node **head,Node **tail)
+{
+Node *newNode=CreateNode(val);
+if(*head==NULL)
+{
+*head=newNode;
+}
+else
+{
+(*tail)->next = newNode;
+*tail = newNode;
+}
+
+Data Structures Lab Manual — Source Codes & Outputs
+
+Data Structures in C | Lab Programs 1 – 10
+
+printf("inserted at end");
+}
+void Insatpos(int val,Node **head,Node **tail,int pos)
+{
+if (pos < 1) {
+printf("Invalid position\n");
+return;
+}
+if (pos == 1) {
+Insatbeg(val, head, tail);
+return;
+}
+Node *temp = *head;
+for (int i = 1; i < pos - 1 && temp != NULL; i++) {
+temp = temp->next;
+}
+if (temp == NULL) {
+printf("Position out of bounds\n");
+return;
+}
+if (temp == *tail) {
+Insatend(val, head, tail);
+return;
+}
+Node *newNode = CreateNode(val);
+newNode->next = temp->next;
+temp->next = newNode;
+printf("Inserted at position %d\n", pos);
+}
+void Dislay(Node **head)
+{
+Node *temp;
+printf("Linked list: ");
+temp = *head;
+while (temp != NULL)
+{
+printf("%d -> ", temp->data);
+temp = temp->next;
+}
+printf("NULL\n");
+}
+int main(void)
+{
+Node *head = NULL, *tail = NULL, *newNode, *temp;
+int n, i, value;
+printf("Enter the number of nodes: ");
+scanf("%d", &n);
+for (i = 1; i <= n; i++)
+{
+printf("Enter value %d: ", i);
+scanf("%d", &value);
+newNode = CreateNode(value);
+
+Data Structures Lab Manual — Source Codes & Outputs
+
+Data Structures in C | Lab Programs 1 – 10
+
+if (head == NULL)
+{
+head = newNode;
+tail = newNode;
+}
+else
+{
+tail->next = newNode;
+tail = newNode;
+}
+}
+printf("Enter value to be added at start: ");
+scanf("%d",&value);
+Insatbeg(value,&head,&tail);
+Dislay(&head);
+printf("Enter value to be added at end: ");
+scanf("%d",&value);
+Insatend(value,&head,&tail);
+Dislay(&head);
+printf("Enter value to be added and position: ");
+scanf("%d %d",&value,&i);
+Insatpos(value,&head,&tail,i);
+Dislay(&head);
+return 0;
+}
