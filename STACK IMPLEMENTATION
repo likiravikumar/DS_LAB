@@ -1,0 +1,65 @@
+#include <stdio.h>
+#include <stdlib.h>
+#define MAX 100
+void push(int ele, int stack[], int *top);
+void pop(int stack[], int *top);
+void view(const int stack[], int top);
+int main() {
+int stack[MAX];
+int ele, choice;
+int top = -1;
+printf("****Stack Operations*****\n1. PUSH\n2. POP\n3. Display\n4. EXIT\n");
+while (1) {
+printf("\nChoose an option: ");
+scanf("%d", &choice);
+switch (choice) {
+case 1:
+printf("Enter element to be added: ");
+scanf("%d", &ele);
+push(ele, stack, &top);
+break;
+case 2:
+pop(stack, &top);
+break;
+case 3:
+view(stack, top);
+break;
+case 4:
+printf("Exiting program.\n");
+return 0; // Properly exits main() instead of just the switch
+default:
+printf("Invalid choice! Please select 1-4.\n");
+}
+}
+return 0;
+}
+void push(int ele, int stack[], int *top) {
+if (*top >= MAX - 1) {
+printf("Stack Overflow! Cannot push %d.\n", ele);
+return;
+}
+stack[++(*top)] = ele;
+printf("Pushed %d onto the stack.\n", ele);
+}
+
+Data Structures Lab Manual — Source Codes & Outputs
+
+Data Structures in C | Lab Programs 1 – 10
+
+void pop(int stack[], int *top) {
+if (*top < 0) {
+printf("Stack Underflow! Stack is empty.\n");
+return;
+}
+printf("Popped element: %d\n", stack[(*top)--]);
+}
+void view(const int stack[], int top) {
+if (top < 0) {
+printf("Stack is empty.\n");
+return;
+}
+printf("Stack elements (top to bottom):\n");
+for (int i = top; i >= 0; i--) {
+printf("%d\n", stack[i]);
+}
+}
