@@ -1,0 +1,106 @@
+#include <stdio.h>
+#include <stdlib.h>
+typedef struct node {
+int data;
+struct node *next;
+} Node;
+Node *front = NULL;
+Node *rear = NULL;
+// ENQUEUE operation (Insert at rear)
+void enqueue(int val) {
+Node *newNode = (Node *)malloc(sizeof(Node));
+if (newNode == NULL) {
+printf("Queue Overflow!\n");
+return;
+}
+newNode->data = val;
+newNode->next = NULL;
+if (front == NULL && rear == NULL) {
+front = newNode;
+rear = newNode;
+} else {
+rear->next = newNode;
+rear = newNode;
+}
+printf("%d enqueued to queue.\n", val);
+}
+// DEQUEUE operation (Delete from front)
+void dequeue() {
+if (front == NULL) {
+printf("Queue Underflow! Queue is empty.\n");
+return;
+}
+Node *ptr = front;
+printf("Dequeued element: %d\n", ptr->data);
+// If only one node was present in the queue
+if (front == rear) {
+front = NULL;
+rear = NULL;
+} else {
+front = front->next;
+}
+free(ptr);
+}
+// PEEK operation (View front element)
+void peek() {
+
+Data Structures Lab Manual — Source Codes & Outputs
+
+Data Structures in C | Lab Programs 1 – 10
+
+if (front == NULL) {
+printf("Queue is empty.\n");
+} else {
+printf("Front element is: %d\n", front->data);
+}
+}
+// DISPLAY operation
+void display() {
+if (front == NULL) {
+printf("Queue is empty.\n");
+return;
+}
+Node *temp = front;
+printf("Queue (FRONT to REAR): ");
+while (temp != NULL) {
+printf("%d -> ", temp->data);
+temp = temp->next;
+}
+printf("NULL\n");
+}
+int main() {
+int choice, value;
+while (1) {
+printf("\n--- QUEUE MENU ---\n");
+printf("1. Enqueue\n");
+printf("2. Dequeue\n");
+printf("3. Peek\n");
+printf("4. Display\n");
+printf("5. Exit\n");
+printf("Enter your choice: ");
+scanf("%d", &choice);
+switch (choice) {
+case 1:
+printf("Enter value to enqueue: ");
+scanf("%d", &value);
+enqueue(value);
+break;
+case 2:
+dequeue();
+break;
+case 3:
+peek();
+break;
+case 4:
+display();
+break;
+case 5:
+printf("Exiting program.\n");
+exit(0);
+default:
+printf("Invalid choice! Try again.\n");
+}
+}
+return 0;
+
+}
